@@ -1,0 +1,19 @@
+{
+  "name": "data-client",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/data-client/src",
+  "projectType": "library",
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/data-client",
+        "main": "libs/data-client/src/index.ts",
+        "tsConfig": "libs/data-client/tsconfig.lib.json",
+        "assets": []
+      }
+    }
+  },
+  "tags": []
+}

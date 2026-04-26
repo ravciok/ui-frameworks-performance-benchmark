@@ -1,0 +1,51 @@
+{
+  "name": "solid-app",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/solid-app/src",
+  "projectType": "application",
+  "targets": {
+    "build": {
+      "executor": "@nx/vite:build",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/solid-app"
+      },
+      "configurations": {
+        "development": { "mode": "development" },
+        "production": { "mode": "production" }
+      }
+    },
+    "serve": {
+      "executor": "@nx/vite:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "solid-app:build",
+        "port": 4202
+      },
+      "configurations": {
+        "development": { "buildTarget": "solid-app:build:development", "hmr": true },
+        "production": { "buildTarget": "solid-app:build:production", "hmr": false }
+      }
+    },
+    "serve-static": {
+      "continuous": true,
+      "executor": "@nx/web:file-server",
+      "options": {
+        "buildTarget": "solid-app:build",
+        "staticFilePath": "dist/apps/solid-app",
+        "spa": true,
+        "port": 4202
+      }
+    },
+    "preview": {
+      "executor": "@nx/vite:preview-server",
+      "defaultConfiguration": "development",
+      "options": { "buildTarget": "solid-app:build", "port": 4202 },
+      "configurations": {
+        "development": { "buildTarget": "solid-app:build:development" },
+        "production": { "buildTarget": "solid-app:build:production" }
+      }
+    }
+  }
+}

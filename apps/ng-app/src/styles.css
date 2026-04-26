@@ -1,0 +1,7 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+@keyframes flash-up { 0% { background-color: oklch(0.7 0.18 145 / 0.45); } 100% { background-color: transparent; } }
+@keyframes flash-down { 0% { background-color: oklch(0.7 0.18 25 / 0.45); } 100% { background-color: transparent; } }
+.flash-up > td { animation: flash-up 200ms ease-out; }
+.flash-down > td { animation: flash-down 200ms ease-out; }

@@ -1,0 +1,25 @@
+{
+  "name": "bench",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/bench/src",
+  "projectType": "application",
+  "targets": {
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run --config apps/bench/vitest.config.ts",
+        "cwd": "."
+      }
+    },
+    "bench": {
+      "executor": "nx:run-commands",
+      "options": {
+        "commands": [
+          "vitest run --config apps/bench/vitest.config.ts",
+          "vitest bench --config apps/bench/vitest.config.ts"
+        ],
+        "cwd": "."
+      }
+    }
+  }
+}

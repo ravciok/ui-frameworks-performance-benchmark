@@ -1,0 +1,15 @@
+{
+  "name": "run-all",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "tools/run-all",
+  "targets": {
+    "all": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/run-all/run.mjs",
+        "cwd": "."
+      }
+    }
+  }
+}

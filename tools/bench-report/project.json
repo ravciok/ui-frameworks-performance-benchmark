@@ -1,0 +1,15 @@
+{
+  "name": "bench-report",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "tools/bench-report",
+  "targets": {
+    "report": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/bench-report/run.mjs",
+        "cwd": "."
+      }
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "lighthouse",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "tools/lighthouse",
+  "targets": {
+    "audit": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "node tools/lighthouse/run.mjs",
+        "cwd": "."
+      }
+    }
+  }
+}
